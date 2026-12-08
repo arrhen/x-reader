@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>X Reader</title>
+<style>
+  :root { color-scheme: light dark; --fg: #0f1419; --muted: #536471; --bg: #fff; --line: #eff3f4; --accent: #1d9bf0; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e7e9ea; --muted: #8b98a5; --bg: #15202b; --line: #2f3336; } }
+  body { margin: 0; width: 260px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+  .row.main { padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .opts.disabled { opacity: .4; pointer-events: none; }
+  .row.off { opacity: .4; pointer-events: none; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .switch { position: relative; width: 36px; height: 20px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: var(--line); border-radius: 20px; transition: .2s; cursor: pointer; }
+  .slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+  .width { padding: 6px 16px 14px; }
+  .width .label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  footer { border-top: 1px solid var(--line); padding: 10px 16px; color: var(--muted); font-size: 12px; }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>X Reader</h1>
+    <div class="sub">Just the feed. Nothing else.</div>
+  </header>
+  <label class="row main">Calm feed
+    <span class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></span>
+  </label>
+  <div class="opts" id="opts">
+    <label class="row">Focus mode
+      <span class="switch"><input type="checkbox" id="focusMode"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide the For you / Following bar
+      <span class="switch"><input type="checkbox" id="hideTabs"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide the post composer
+      <span class="switch"><input type="checkbox" id="hideComposer"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide ads &amp; suggestions
+      <span class="switch"><input type="checkbox" id="hidePromos"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide like &amp; view counts
+      <span class="switch"><input type="checkbox" id="quietMetrics"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide profile pictures
+      <span class="switch"><input type="checkbox" id="hideAvatars"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide name badges
+      <span class="switch"><input type="checkbox" id="hideBadges"><span class="slider"></span></span>
+    </label>
+    <label class="row">Hide photos &amp; videos
+      <span class="switch"><input type="checkbox" id="hideMedia"><span class="slider"></span></span>
+    </label>
+    <label class="row">Fade photos &amp; videos
+      <span class="switch"><input type="checkbox" id="fadeMedia"><span class="slider"></span></span>
+    </label>
+    <div class="width">
+      <div class="label"><span>Feed width</span><span id="widthVal"></span></div>
+      <input type="range" id="width" min="560" max="960" step="20">
+    </div>
+  </div>
+  <footer>Toggle anytime with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

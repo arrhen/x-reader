@@ -1,0 +1,12 @@
+# Xcode / build output
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+# macOS
+.DS_Store

@@ -1,0 +1,151 @@
+/* X Reader: Calm Feed
+ * Every rule is scoped to html:not(.xr-off), so turning the extension off
+ * (toolbar popup or Alt+Shift+X) restores X exactly as it was.
+ * Selectors use data-testid / ARIA roles, which survive X's class-name churn.
+ */
+
+:root { --xr-width: 680px; }
+
+/* ---------- 1. Remove the chrome around the feed ---------- */
+
+/* Left navigation (logo, Explore, Notifications, Premium, Post button, account) */
+html:not(.xr-off) header[role="banner"],
+/* Right sidebar (search, trends, Who to follow, Premium, footer links) */
+html:not(.xr-off) [data-testid="sidebarColumn"],
+/* Floating Messages / Grok drawers bottom-right */
+html:not(.xr-off) [data-testid="DMDrawer"],
+html:not(.xr-off) [data-testid="GrokDrawer"],
+html:not(.xr-off) [data-testid="chat-drawer-root"],
+/* Mobile-width bottom tab bar and logged-out sign-up bar */
+html:not(.xr-off) [data-testid="BottomBar"],
+/* Floating "Post" button at narrow widths */
+html:not(.xr-off) [data-testid="FloatingActionButtons_Tweet_Button"],
+html:not(.xr-off) a[data-testid="SideNav_NewTweet_Button"] {
+  display: none !important;
+}
+
+/* ---------- 2. Center and widen the feed ---------- */
+
+html:not(.xr-off) main[role="main"] {
+  align-items: center !important;
+  flex-grow: 1 !important;
+}
+html:not(.xr-off) main[role="main"] > div {
+  width: 100% !important;
+  max-width: var(--xr-width) !important;
+  margin: 0 auto !important;
+}
+html:not(.xr-off) main[role="main"] > div > div {
+  justify-content: center !important;
+}
+html:not(.xr-off) [data-testid="primaryColumn"] {
+  width: 100% !important;
+  max-width: var(--xr-width) !important;
+  flex-grow: 1 !important;
+  /* soften the hard column edges */
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+
+/* ---------- 3. Calm the Home timeline ---------- */
+
+/* Inline "What is happening?!" composer on Home (not the tabs, not the feed) */
+html:not(.xr-off):not(.xr-show-composer)[data-xr-route="home"]
+  [data-testid="primaryColumn"]
+  div:has([data-testid="tweetTextarea_0"]):not(:has([data-testid="cellInnerDiv"], section, [role="tablist"])),
+html:not(.xr-off):not(.xr-show-composer)[data-xr-route="home"] [data-xr-composer] {
+  display: none !important;
+}
+
+/* Let posts fill the chosen width: content.js tags every element between a
+ * post and the feed column that X caps with its own max-width (~600px). */
+html:not(.xr-off) [data-testid="primaryColumn"] [data-xr-wide] {
+  max-width: none !important;
+}
+
+/* For you / Following tab bar on Home (tagged by content.js) */
+html:not(.xr-off).xr-no-tabs[data-xr-route="home"] [data-testid="primaryColumn"] [data-xr-tabs]:not(:has([data-testid="cellInnerDiv"], section)) {
+  display: none !important;
+}
+
+/* In-feed noise on Home: Who to follow, topic pickers, Premium upsells,
+ * module headers, and promoted posts (tagged by content.js). */
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]),
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"]),
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has(a[href^="/i/topics"]),
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has(a[href^="/i/premium"]),
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has(a[href^="/i/verified"]),
+html:not(.xr-off):not(.xr-show-promos)[data-xr-route="home"] [data-testid="cellInnerDiv"]:has(h2):not(:has([data-testid="tweet"])),
+html:not(.xr-off):not(.xr-show-promos) [data-testid="cellInnerDiv"][data-xr-ad] {
+  display: none !important;
+}
+
+/* ---------- 4. Optional: quiet metrics ---------- */
+
+/* Hide counts next to reply/repost/like/bookmark, and the view-count link */
+html:not(.xr-off).xr-quiet-metrics [role="group"] [data-testid="app-text-transition-container"],
+html:not(.xr-off).xr-quiet-metrics [role="group"] a[href$="/analytics"] {
+  display: none !important;
+}
+
+/* ---------- 5. Focus mode: one post at a time ---------- */
+
+/* Every post fades back; the one at the reading line (tagged by content.js)
+ * eases into full view as you scroll. Hovering a faded post lifts it a little. */
+html:not(.xr-off).xr-focus [data-testid="primaryColumn"] [data-testid="cellInnerDiv"] {
+  opacity: 0.14;
+  transition: opacity 0.45s ease;
+}
+html:not(.xr-off).xr-focus [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:hover {
+  opacity: 0.5;
+}
+html:not(.xr-off).xr-focus [data-testid="primaryColumn"] [data-testid="cellInnerDiv"][data-xr-focus] {
+  opacity: 1;
+}
+
+/* ---------- 6. Optional: text-first posts ---------- */
+
+/* Profile pictures: hide the whole avatar column so text moves left */
+html:not(.xr-off).xr-no-avatars [data-testid="tweet"] div:has(> [data-testid="Tweet-User-Avatar"]),
+html:not(.xr-off).xr-no-avatars [data-testid="tweet"] [data-testid="Tweet-User-Avatar"] {
+  display: none !important;
+}
+/* Checkmarks, affiliate badges and other icons next to names */
+html:not(.xr-off).xr-no-badges [data-testid="User-Name"] svg,
+html:not(.xr-off).xr-no-badges [data-testid="User-Name"] img,
+html:not(.xr-off).xr-no-badges [data-testid="icon-verified"] {
+  display: none !important;
+}
+/* Media blocks are tagged by content.js */
+html:not(.xr-off).xr-no-media [data-testid="primaryColumn"] [data-xr-media] {
+  display: none !important;
+}
+html:not(.xr-off).xr-fade-media:not(.xr-no-media) [data-testid="primaryColumn"] [data-xr-media] {
+  opacity: 0.18;
+  filter: grayscale(1);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+html:not(.xr-off).xr-fade-media:not(.xr-no-media) [data-testid="primaryColumn"] [data-xr-media]:hover {
+  opacity: 1;
+  filter: none;
+}
+
+/* ---------- 7. Subtle reading polish ---------- */
+
+/* Smooth scrolling and a touch more breathing room between posts */
+html:not(.xr-off) {
+  scroll-behavior: smooth;
+}
+html:not(.xr-off) [data-testid="primaryColumn"] [data-testid="tweet"] {
+  padding-top: 16px !important;
+  padding-bottom: 8px !important;
+}
+/* Action bar fades back until you hover the post */
+html:not(.xr-off) [data-testid="tweet"] [role="group"] {
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+html:not(.xr-off) [data-testid="tweet"]:hover [role="group"],
+html:not(.xr-off) [data-testid="tweet"] [role="group"]:focus-within {
+  opacity: 1;
+}
